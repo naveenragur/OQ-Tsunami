@@ -133,8 +133,10 @@ and optional PNG products outside the OpenQuake postrisk flow.
 - Stats tables report `mean`, `p05`, `p16`, `p50`, `p84`, and `p95`
   across epistemic samples.
 - Loss-ratio plots divide loss by total exposure value. The native postrisk path
-  infers this from `agg_values` when possible; pass `total_exposure_value` in
-  `postrisk_args` or `--total-exposure-value` in the CLI to override it.
+  infers this from the exposure XML/CSV referenced by the calculation, then
+  falls back to `agg_values` or `assetcol` when the source exposure is
+  unavailable. Pass `total_exposure_value` in `postrisk_args` or
+  `--total-exposure-value` in the CLI to override it.
 - EP losses are derived from weighted exceedance-rate tables and reported at the
   configured return periods.
 - The postrisk implementation is based on `risk_by_event`, not tsunami hazard
